@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://c22c6hdvhsowf"]
+
+[ext_resource type="Script" uid="uid://cfsel5s1hj0d3" path="res://drone.gd" id="1_d5du7"]
+[ext_resource type="PackedScene" uid="uid://d282llt7sb8ux" path="res://drone_model.tscn" id="2_d5du7"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_etgmo"]
+size = Vector3(0.15, 0.05, 0.15)
+
+[node name="CharacterBody3D" type="CharacterBody3D"]
+script = ExtResource("1_d5du7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_etgmo")
+
+[node name="drone" parent="." instance=ExtResource("2_d5du7")]
+transform = Transform3D(0.0009096438, 0, 0, 0, 0.00075261743, 0, 0, 0, 0.0009387126, 0, -0.024168512, 0.015094422)
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(-1, 0, 8.742278e-08, -3.6946464e-08, 0.90630776, -0.42261827, -7.923194e-08, -0.42261827, -0.90630776, 0, 0, 0.050876096)
+fov = 120.0

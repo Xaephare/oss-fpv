@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://d282llt7sb8ux"]
+
+[ext_resource type="PackedScene" uid="uid://b63sgm1axhtyv" path="res://drone.blend" id="1_0lv8i"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0lv8i"]
+metallic = 1.0
+metallic_specular = 0.0
+roughness = 0.15
+
+[node name="drone" instance=ExtResource("1_0lv8i")]
+transform = Transform3D(0.001, 0, 0, 0, 0.001, 0, 0, 0, 0.001, 0, 0, 0)
+
+[node name="obj_2_BM Aether4 - body-9mm" parent="." index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_0lv8i")
