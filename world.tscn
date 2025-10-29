@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://cc22lhh2cmp2h"]
+[gd_scene load_steps=9 format=3 uid="uid://cc22lhh2cmp2h"]
 
 [ext_resource type="PackedScene" uid="uid://c22c6hdvhsowf" path="res://drone.tscn" id="1_f3sb7"]
 [ext_resource type="PackedScene" uid="uid://cus07u0oayiw" path="res://clocktower.glb" id="2_fj7yv"]
@@ -9,10 +9,22 @@
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_tlwt5"]
 
+[sub_resource type="Environment" id="Environment_fj7yv"]
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0
+
+[sub_resource type="PlaceholderTexture3D" id="PlaceholderTexture3D_fj7yv"]
+
+[sub_resource type="FogMaterial" id="FogMaterial_tlwt5"]
+density = 1.2529
+albedo = Color(0.61425763, 0.40667295, 0.5659731, 1)
+height_falloff = 0.5906478
+density_texture = SubResource("PlaceholderTexture3D_fj7yv")
+
 [node name="Node3D" type="Node3D"]
 
 [node name="CharacterBody3D" parent="." instance=ExtResource("1_f3sb7")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0.29929474, 0)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0.8655875, 0)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="."]
 physics_material_override = SubResource("PhysicsMaterial_f3sb7")
@@ -31,4 +43,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5531957, 3.021317, 0)
 transform = Transform3D(0.69410497, -0.54906654, 0.46555802, 0.4559937, 0.83577865, 0.30584934, -0.5570351, 0, 0.830489, 1.0242043, 0.87708664, 1.7207618)
 
 [node name="clocktower" parent="." instance=ExtResource("2_fj7yv")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.6696415, 1.0291133, -19.68134)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.6696415, 1.0023221, -19.68134)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_fj7yv")
+
+[node name="FogVolume" type="FogVolume" parent="WorldEnvironment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1687927, 4.1254883, -17.461945)
+size = Vector3(26.74469, 10.250977, 52.01361)
+material = SubResource("FogMaterial_tlwt5")
